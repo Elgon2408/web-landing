@@ -315,12 +315,10 @@ function onScroll() {
 }
 addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
 
-// Official 2GIS map widget, isolated in an iframe because its loader uses document.write
-$("#map").srcdoc = `<!DOCTYPE html><html><body style="margin:0">
-<a class="dg-widget-link" href="${D.gisUrl}">ArkStom</a>
-<script charset="utf-8" src="https://widgets.2gis.com/js/DGWidgetLoader.js"><\/script>
-<script charset="utf-8">new DGWidgetLoader({"width":"100%","height":620,"borderColor":"#fff","pos":{"lat":${D.coords.lat},"lon":${D.coords.lon},"zoom":16},"opt":{"city":"astana"},"org":[{"id":"70000001051693380"}]});<\/script>
-</body></html>`;
+// Official 2GIS map widget, embedded directly over https (its loader picks http inside a srcdoc frame)
+$("#map").src = "https://widgets.2gis.com/widget?type=firmsonmap&options=" + encodeURIComponent(JSON.stringify({
+  pos: { lat: D.coords.lat, lon: D.coords.lon, zoom: 16 }, opt: { city: "astana" }, org: "70000001051693380"
+}));
 
 setLang(lang);
 onScroll();
