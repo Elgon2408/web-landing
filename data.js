@@ -9,31 +9,17 @@ window.DATA = {
   rating: 5.0,
   ratingCount: 394,
   reviewCount: 323,
+  // Юрлицо для политики. После правки запустите `node build.js`.
+  legal: { name: { kk: "«ARKSTOM» ЖШС", ru: "ТОО «ARKSTOM»", en: "ARKSTOM LLP" }, bin: "210540027904" },
   updated: "2026-12-16",
   // Часы по дням (0 = вс). В 2ГИС видно только «сегодня 09:00–20:00» — проверить у клиники.
   hours: { open: "09:00", close: "20:00", days: [0, 1, 2, 3, 4, 5, 6] },
 
-  // Фото клиники из её карточки в 2ГИС (раздел «Фото»).
-  // shortcut: картинки грузятся прямо с CDN 2ГИС; для продакшена сохранить их в /img и поменять ссылки.
-  img: {
-    team:      "https://i3.photo.2gis.com/photo-gallery/df8aca2a-d2ea-496d-b710-cabeb4889c35.jpg",
-    congress:  "https://i9.photo.2gis.com/photo-gallery/609bfb12-2875-492e-9b3d-b1805d205f8a.jpg",
-    iam:       "https://i6.photo.2gis.com/photo-gallery/f6fd5f03-e776-40b9-8e25-fd485844920e.jpg",
-    certs:     "https://i7.photo.2gis.com/photo-gallery/878616cb-27b7-4e6c-bb16-946dd1e7c447.jpg",
-    smile:     "https://i1.photo.2gis.com/photo-gallery/ec313eb4-1924-4858-a9eb-4601bb50f8f6.jpg",
-    allon4:    "https://i7.photo.2gis.com/photo-gallery/b33ce489-8106-4a74-8d30-57dd47962834.jpg",
-    izen:      "https://i1.photo.2gis.com/photo-gallery/afabbf71-e76d-475b-9467-8fb9e3088445.jpg",
-    hall:      "https://i2.photo.2gis.com/photo-gallery/0609733d-2ed4-46de-86cf-b496c156f916.jpg",
-    cabinet:   "https://i7.photo.2gis.com/images/branch/0/30258560059307913_2393.jpg",
-    entrance2: "https://i8.photo.2gis.com/images/branch/0/30258560060454798_b6ee.jpg",
-    chair:     "https://i4.photo.2gis.com/images/branch/0/30258560059307899_916a.jpg",
-    room:      "https://i9.photo.2gis.com/images/branch/0/30258560103217150_415f.jpg",
-    entrance:  "https://i8.photo.2gis.com/images/branch/0/30258560060455143_6452.jpg",
-    video:     "https://i1.photo.2gis.com/video-gallery/9ca9b9a4-e2e9-4a2a-a850-3c975bfd53b7_656x340.jpg"
-  },
   galleryUrl: "https://2gis.kz/astana/gallery/firm/70000001051693380",
+  // smile и implant — сток Unsplash (фото KzmhiJJ041M и IFL9Hj6os0U), не пациенты клиники.
+  // Фото лежат в /img/<имя>.webp, описания — в i18n.js (alt.<имя>).
   // Порядок фото в галерее «Клиника изнутри»
-  gallery: ["room", "chair", "hall", "cabinet", "allon4", "congress", "iam", "entrance2"],
+  gallery: ["room", "chair", "hall", "cabinet", "congress", "iam", "entrance2"],
   brands: ["Straumann", "Neodent", "Osstem", "Dio Implant", "Ankylos", "Izen Zenex", "IPS e.max", "КЛКТ 3D"],
 
   reviews: [
@@ -48,7 +34,7 @@ window.DATA = {
     { author: "Шалтай Балтай", date: "2025-06-24", text: "Все так стерильно, опрятно, чисто а главное без боли и с профессионализмом. Видно что работают профи, очень благодарна врачам. Хочу добавить что десны перестали болеть." }
   ],
 
-  // price: число в тенге или null (= «уточняйте на консультации»).
+  // price: минимальная цена, число в тенге (на сайте «от … ₸») или null (= «уточняйте на консультации»).
   // В 2ГИС почти везде «Цена не указана»; у терапии стоит «Бесплатно» — похоже на заглушку, поэтому тоже null.
   prices: [
     { cat: { ru: "Терапия под микроскопом", kk: "Микроскоппен емдеу", en: "Microscope-assisted treatment" }, items: [
